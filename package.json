@@ -1,0 +1,19 @@
+{
+  "name": "wc-terminal",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Personal read-only Kalshi World Cup terminal (live prices, divergence, arb).",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": ["backend", "web"],
+  "scripts": {
+    "dev": "concurrently -k -n backend,web -c blue,magenta \"npm:dev -w backend\" \"npm:dev -w web\"",
+    "build": "npm run build -w web",
+    "test": "node --import tsx --test backend/src/*.test.ts web/src/*.test.ts",
+    "start": "npm run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
